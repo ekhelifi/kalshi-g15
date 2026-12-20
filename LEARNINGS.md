@@ -140,6 +140,13 @@ Silver had already failed to confirm the rule before November did. When an idea 
 **4.21 Keep the last test closed when nothing earns it.**
 Opening it anyway "just to see" would use up our only untouched data. Closed, it can still test a future idea fairly.
 
+**4.22 Start from the market's price, then ask what it missed.**
+The price already holds most of what is known. Our correction found a small, steady lean on gold (Kalshi slightly slow to react), but it was too small to beat the costs reliably.
+*Evidence: walk-forward, Sep 1 to Nov 20, 622 gold trades, Dec 20.*
+
+**4.23 Test the test.**
+We planted fake mistakes in the price to see if our method could find them. It caught medium and large ones and missed small ones. Without that check, "we found nothing" could just mean the tool was broken. This is a **positive control**.
+
 ## 5. Data and engineering
 
 **5.1 The same API can return two formats.**

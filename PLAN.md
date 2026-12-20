@@ -170,6 +170,24 @@ Frozen and pushed first as commit `3a735b2`. Rules: `docs/november-test.md`. Ful
 - November alone does not prove the edge is zero: its interval still includes small gains.
 - Checked for faults: the gold feed agreed with 98.2% of November results, and separate code reproduced every rule trade on both metals.
 
+### Correcting Kalshi's price (Dec 20, Aug 1 to Nov 20 only)
+
+**Idea:** start from Kalshi's price and learn a small correction from six inputs (gold's lead, time left, volatility, silver, recent moves). Walk-forward, gold and silver together, 2 cent minimum, more than 5 minutes left. Design and pass rule were written in `scripts/correct_price.py` before the first run. **It failed the pass rule, so Nov 22 to Dec 18 stays closed.**
+
+| | Gold | Silver |
+|---|---|---|
+| Profit per contract, Sep 1 to Nov 20 | +1.32 (+/- 3.09), 622 trades | +0.54 (+/- 2.46), 588 trades |
+| September | +2.88 | +1.69 |
+| October | -1.73 | +0.07 |
+| November | +4.87 (+/- 8.14) | -2.51 (+/- 6.68) |
+| Better forecast than Kalshi's price? (log loss x 1000) | +0.86 (+/- 0.86) | -0.17 (+/- 0.74) |
+
+- **Needed:** profit on both metals (yes), in every month on both (no), gold's interval above zero (no), 50 trades each (yes). August could not be scored because it is the first month the correction learns from.
+- **The correction leaned the same way in all six periods:** Kalshi seemed slow to react to the metal's lead and its last 5 minutes. On gold this helped the forecast a little, but not enough to pay the costs reliably.
+- **Control:** with made-up results, the method lost about 1.9 cents when Kalshi was exactly right, made about +1.9 and +3.9 with medium and large planted mistakes, and missed small ones. It can find large mistakes, so large ones are unlikely here. Small ones remain possible. The control learned from one minute per window, so it is a rough guide. A first version of the control was too noisy to read and was replaced.
+- **D10:** this fits a model to Kalshi prices. The Developer Agreement allows data use for your own Kalshi trading, but the website terms ask for written consent for machine learning. Emir chose to proceed after that caveat. Consent has not been requested.
+- **Added to the variants tried:** 1 main version, 2 other margins, 1 single-metal version, each on 2 metals.
+
 ## Approaches considered
 
 | Approach | Verdict |
