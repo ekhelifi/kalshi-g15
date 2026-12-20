@@ -1,0 +1,12 @@
+# secrets
+.env
+*.pem
+*.key
+recorder-readonly*
+# data and environments
+data/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,19 @@
+{
+ "frozen": "2026-12-20 01:41:06 EST",
+ "sha256": {
+  "scripts/backtest.py": "e18c39e145fd5ebe3f833c6bd9827f8b6fa36a0d62e407e8a373d2a1cb6f9511",
+  "scripts/compare_models.py": "e0b27da99d10309de4341c24441ee5c1930c5cf791bf555939e8f78b6d968be5",
+  "scripts/pair.py": "53c09a0557f03e197b7c8cc35503a44b707924e96324ed5ee8ba951c26c11b99",
+  "scripts/explore.py": "d4cd4b075fb3f916beb65b8c45f76506ae49d8f07a1bcbf4b17b998753d560fe",
+  "scripts/build_tables.py": "24f05e71e03547c0e3036dc485cab7dd6b6acfbcc605f4fce9527da1fe4238ca",
+  "docs/november-test.md": "79aa20f943d836cc1b7892adb3a1a4babe958e753566961f407c23663b7c0dc7",
+  "tests/test_backtest.py": "4eef0b7e78596af6b79a01bb9797f96b1d26d57cd0224741b024b5fc614c8a8b",
+  "uv.lock": "897021471384763d8fb5fd79051bd105f44b9d4943fd706417c37368e7a58098",
+  "data/clean/windows.parquet": "51a5a0932a779e883bd374aed3675dc637ad5ebd7cd8f323e3a1064dca788bdd",
+  "data/clean/minutes.parquet": "ee1ca665e0d393de78afa14f11bdee9c121733c944149dcc7a0938f5ca425637",
+  "data/clean/silver_windows.parquet": "c6966805e59609ade28169fbc5d28203ca99af04fe78615a3de42c03e93d424d",
+  "data/clean/silver_minutes.parquet": "55acd8742f462b129e26bcc978c64a3734ae78eeaa31386ab4f655f2fd8ef358",
+  "data/clean/gold_1m.parquet": "7cf8924c0fbf4379a4f80411ddb2de77c51366bb6980f042dd755ad5f5229fa4",
+  "data/clean/silver_1m.parquet": "1847c12e97318b1c002d555b256e867d490d7256329cd7a52b02fde977df056d"
+ }
+}
