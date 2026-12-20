@@ -1,6 +1,6 @@
 # Plan: Gold 15-minute strategy (KXGOLD15M)
 
-Deadline: Mon 2026-12-21, 23:59 ET. Status: data pulled and verified, training period charted (Dec 19, 23:55 ET). Backtester built and tested, contenders frozen (Dec 20), see `docs/november-test.md`
+Deadline: Mon 2026-12-21, 23:59 ET. Status: data pulled and verified, training period charted (Dec 19, 23:55 ET). **The edge did not hold up in November (Dec 20). No contender qualified, so the final test stays closed**
 
 ## Summary
 
@@ -151,6 +151,24 @@ Versions and pass rule were fixed before running: keep an idea only if profit pe
 - Early exits did make results steadier. Below 1.0, the swing per gold trade fell from 19.9 to 12.8 cents.
 - Entries and exits were recomputed with separate code and matched. Script: `scripts/improve_rule.py`.
 - **Added to the variants tried:** 3 volatility versions and 3 exits, each on 2 metals.
+
+### The November test (opened once, Dec 20, 01:42 ET)
+
+Frozen and pushed first as commit `3a735b2`. Rules: `docs/november-test.md`. Full numbers: `results/tune.json`. Cents per contract after costs, Nov 1 to 20:
+
+| Contender | Gold | Silver |
+|---|---|---|
+| Rule | -0.77 (+/- 2.45), 387 trades | -1.22 (+/- 2.46), 371 trades |
+| Neural network | -0.60 (+/- 2.81), 881 trades | -1.17 (+/- 2.68), 955 trades |
+| Rule + neural network | -0.19 (+/- 2.57), 224 trades | +0.68 (+/- 2.32), 210 trades |
+| Rule + boosted trees | -0.78 (+/- 3.11), 211 trades | +0.26 (+/- 2.62), 173 trades |
+
+**Outcome: nobody goes forward.** Rule + neural network was the only challenger to beat the plain rule on both metals, but it did not make money on gold. Under the rule written beforehand, Nov 22 to Dec 18 stays closed.
+
+- The rule lost 24 of 387 gold trades. Break-even was 21, and an edge as large as in training would have meant about 12.
+- November is about 2.4 standard errors below the training result. The likeliest reading is that choosing the cutoffs on the training data inflated it. A real change in the market cannot be ruled out.
+- November alone does not prove the edge is zero: its interval still includes small gains.
+- Checked for faults: the gold feed agreed with 98.2% of November results, and separate code reproduced every rule trade on both metals.
 
 ## Approaches considered
 

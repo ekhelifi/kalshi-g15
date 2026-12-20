@@ -127,6 +127,19 @@ When gold's lead shrank below 1.0, we could sell for 73.6 cents, but those trade
 **4.17 Write the pass rule before seeing the result.**
 We said an idea must help both metals. Without that, it would have been tempting to keep the volatility change because it helped silver.
 
+**4.18 The backtest that looked best did not survive new data.**
+Our rule made 2.46 cents per contract in training and lost 0.77 in November. We had picked its cutoffs after seeing the training data, so part of the profit was us fitting luck. This is **overfitting**, and it happened even with a simple two-number rule.
+*Evidence: 387 gold trades, Nov 1 to 20, opened once on Dec 20.*
+
+**4.19 High win rates hide thin margins.**
+The rule still won 93.8% of its November trades and lost money, because it paid 94.2 cents on average. Three fewer losses out of 387 would have meant break-even.
+
+**4.20 A second market is an early warning.**
+Silver had already failed to confirm the rule before November did. When an idea has a general reason to work, it should show up in a similar market too.
+
+**4.21 Keep the last test closed when nothing earns it.**
+Opening it anyway "just to see" would use up our only untouched data. Closed, it can still test a future idea fairly.
+
 ## 5. Data and engineering
 
 **5.1 The same API can return two formats.**
