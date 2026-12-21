@@ -24,6 +24,10 @@ Checked Dec 19, 2026. "Tested" means a request from this Mac returned data for t
 - **Yahoo gold futures.** Only 30 days of 1-minute history. Dukascopy covers the full period.
 - **Binance gold futures** (`XAUUSDT`). Blocked from US locations.
 
+## Added Dec 20
+
+Downloaded from Dukascopy with `scripts/pull_history.py`: five years of 1-minute gold (Aug 2021 to Jul 30, 2026), and the euro, US dollar index and US Treasury bond from Jul 31 to Nov 20, 2026. None of the three moved before gold.
+
 ## Scheduled news in our training period (Eastern Time)
 
 | Date | Event | Time |

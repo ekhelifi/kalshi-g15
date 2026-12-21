@@ -147,6 +147,31 @@ The price already holds most of what is known. Our correction found a small, ste
 **4.23 Test the test.**
 We planted fake mistakes in the price to see if our method could find them. It caught medium and large ones and missed small ones. Without that check, "we found nothing" could just mean the tool was broken. This is a **positive control**.
 
+**4.24 An explanation is not a prediction.**
+The dollar and bond prices explain gold's moves well, but they move in the same minute. By the time we see them, gold has already reacted.
+*Evidence: Aug 1 to Nov 20, 1-minute prices, Dec 20.*
+
+**4.25 More data made the model better, and it still did not beat the price.**
+With five years instead of three months, our model went from worse than Kalshi's price to equal with it. To profit we must be better than the price by more than the costs.
+
+**4.26 Check a surprisingly good number before believing it.**
+The model called direction right 54.5% of the time when it was surest. We checked for a data quirk, then scored it on Kalshi's own results in later months, where it fell to 51.6%. A real pattern in one year can fade in the next.
+
+**4.27 A filter has to remove bad trades, not just trades.**
+Keeping only the rule's trades that the new model agreed with raised gold from 1.78 to 1.98 cents per contract. But the trades it removed had earned 1.46 cents each, so total profit at one contract per trade fell from about $33 to $22. Always look at what a filter throws away.
+
+**4.28 Two equal forecasts can be better blended than apart.**
+Our five-year model and Kalshi's price predict about equally well, but they make different mistakes. When we let the data choose the mix, it settled near half and half every week. Such a blend is called a **residual model**: start from the market's price and model only what is left over. Whether it earns money is **(to prove)**.
+
+**4.29 Rerun with a different random seed.**
+Neural networks start from random numbers. The same design earned between 1.52 and 3.57 cents per gold contract across five seeds. If a result needs one lucky seed, it is not a result.
+
+**4.30 Few trades can show a big number and mean nothing.**
+The first residual model made 6.50 cents per gold contract, on 18 trades. The margin of error was 15 cents.
+
+**4.31 Decide in advance when you will judge.**
+If we check a paper test every day and stop when it looks good, luck gets many chances. This is called **peeking**. We judge once, on the first 1,000 trades, and wrote that down before the first one.
+
 ## 5. Data and engineering
 
 **5.1 The same API can return two formats.**

@@ -188,6 +188,55 @@ Frozen and pushed first as commit `3a735b2`. Rules: `docs/november-test.md`. Ful
 - **D10:** this fits a model to Kalshi prices. The Developer Agreement allows data use for your own Kalshi trading, but the website terms ask for written consent for machine learning. Emir chose to proceed after that caveat. Consent has not been requested.
 - **Added to the variants tried:** 1 main version, 2 other margins, 1 single-metal version, each on 2 metals.
 
+### Gold as a commodity: five years of history (Dec 20)
+
+**Do other markets move before gold?** No. Aug 1 to Nov 20, 1-minute prices (`scripts/drivers.py`). The euro (+0.41), dollar index (-0.43) and Treasury bonds (+0.32) move with gold in the same minute, and the link one minute earlier is 0.01 or less. After their biggest tenth of moves they called gold's next 5 minutes right 49.4% to 49.7% of the time. Left out of the model.
+
+**Model trained on gold only.** 1.77 million minutes, Aug 2021 to Jul 2026, 18 inputs (`scripts/train_history.py`). Design and pass rule were fixed first. Five models were compared on Aug 2025 to Jul 2026, and only the best one, the neural network, was tested on Kalshi, Aug 1 to Nov 20. **It failed the pass rule, so Nov 22 to Dec 18 stays closed.**
+
+| Cents per contract after costs | Gold | Silver |
+|---|---|---|
+| New model | +0.26 (+/- 1.49), 4,035 trades | +0.97 (+/- 1.18), 4,472 trades |
+| By month, Aug to Nov | +2.83, -1.71, +0.79, -2.32 | +1.66, +0.57, +0.84, +0.64 |
+| New model, filled 60 seconds later | -0.45 (+/- 1.40) | +0.09 (+/- 1.12) |
+| Old rule, model agrees (information only) | +1.98 (+/- 1.29), November -0.58 | +1.51 (+/- 1.26), November +0.09 |
+| Old rule, model disagrees (information only) | +1.46 (+/- 1.47) | -2.39 (+/- 2.09) |
+
+- **The model now predicts as well as Kalshi's price** (log loss 0.5385 against 0.5388 on gold, 0.5394 against 0.5393 on silver). Matching the price is not enough: a profit needs to beat it by more than the costs.
+- **What mattered most:** gold's lead, by far. Then the high-low range of the last 10 minutes, and how lively the coming minutes usually are. Recent direction hardly mattered.
+- The old rule's numbers differ slightly from earlier ones because minutes without full inputs are dropped.
+
+**Up or down at the start** (`scripts/direction_check.py`). On Aug 2025 to Jul 2026 the network was right 51.9% of the time (+/- 0.7), and 54.5% (+/- 1.4) in its surest fifth. Most of that stays when inputs stop a minute early, so it is not only a price-feed blip. On Kalshi's results, Aug 1 to Nov 20, it fell to 50.7% (+/- 1.2) and 51.6% (+/- 2.6), and trading the surest fifth lost 0.73 cents (+/- 2.58). Not tradeable.
+
+**Added to the variants tried:** 4 markets as leaders, 5 models on gold history, 1 model on Kalshi with 2 filters, 8 direction versions (2 models, 2 input timings, all or surest fifth).
+
+## Residual model: correct Kalshi's price (Dec 20)
+
+**First version** (`scripts/residual_model.py`): an eight-input correction, shrunk by half, trading only gaps of 3 cents or more. **Failed:** gold +6.50 (+/- 15.33) on 18 trades, silver +4.83 (+/- 18.46) on 15, none in November. Four inputs (time left, volatility, spread, size of lead) push towards YES or NO whichever way gold is leading, although the design says up and down are treated alike. Fixing that left 24 and 20 trades, so it stays undecided.
+
+**Second version** (`scripts/residual_history.py`): one weight, which blends Kalshi's price with the five-year gold model. The rule was fixed before running, and the pass rule is the first version's. **It passed four of five checks and failed the one on certainty, so Nov 22 to Dec 18 stays closed.**
+
+| Cents per contract after costs, Sep 1 to Nov 20 | Gold | Silver |
+|---|---|---|
+| 2 cent margin (main) | +2.74 (+/- 3.61), 559 trades | +1.80 (+/- 3.05), 857 trades |
+| Sep, Oct, Nov | +2.42, +3.33, +2.59 | +2.31, +2.36, -2.06 |
+| Filled 60 seconds later | +2.65 (+/- 3.41) | +1.63 (+/- 2.98) |
+| 1 cent margin (information only) | -0.76 (+/- 2.12) | +0.74 (+/- 2.05) |
+| 3 cent margin (information only) | +6.72 (+/- 5.96) | +4.82 (+/- 4.87) |
+
+- **Weight on our model: 0.47 to 0.55 every week.** Kalshi and the model get about equal say.
+- **For it:** gold was profitable with all 5 random seeds (+1.52 to +3.57), and separate code matched all 559 gold trades. If Kalshi's price were exactly right, gold would do this well about 0.6% of the time.
+- **Against it:** that 0.6% ignores the dozens of variants tried on these months. No seed put gold's interval above zero, and 2 of 5 seeds had a losing month. The blend's forecasts are not clearly better than Kalshi's on either metal, and gold's were slightly worse in November.
+- **Next step:** freeze it and log paper trades on new windows. The closed four weeks are too short to settle it.
+
+**Paper test, frozen Dec 21** (`scripts/paper.py`). The network and one fixed weight (0.47, learned Aug 1 to Nov 20) are saved in `results/paper_model.pkl`, with fingerprints in `results/paper_freeze.json`. It scores gold windows opening from Dec 21, 18:00 ET, after the fact, from the same public data as the backtest. The start was first set to Dec 20, 18:00 ET and moved because the freeze was not on GitHub in time; nothing had been scored.
+- **Decision:** on the first 1,000 trades, trade small if the 95% interval is above zero, keep paper trading if only the average is, otherwise stop. Stop early if the interval is below zero on the first 500.
+- **Expected time:** about 33 gold trades a week with the fixed weight, so about 30 weeks.
+- **Checked:** same trades as the backtest code (378 of 378), and a replay of Nov 16 to 20 through the full download gave the same 18 trades. The frozen model makes +5.05 (+/- 4.18) on Sep 1 to Nov 20, but its weight was learned on those months, so that is not evidence.
+- **Limit:** fills are assumed from 1-minute candles, not from a live order book.
+
+**Added to the variants tried:** 6 versions of the first model, 1 repaired, 3 margins of the second, 4 extra seeds.
+
 ## Approaches considered
 
 | Approach | Verdict |
