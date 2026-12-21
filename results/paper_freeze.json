@@ -1,0 +1,18 @@
+{
+ "frozen": "2026-12-21 07:47:08 CET",
+ "first_window": 1797894000,
+ "weight": 0.4699714481371052,
+ "sha256": {
+  "scripts/paper.py": "8cc28654049913e3185c9adeb8ad617814a8edb415ef92796dc0c8c533992b7b",
+  "scripts/train_history.py": "a0e1beeac77b6f464648fb3acefd7a3776d054ca71d646b1f0085d43a8dfd292",
+  "scripts/residual_model.py": "6e42cc552d8c8c1086a68a3e393b9813b6a9233cc64cac94d39d70f38b51754c",
+  "scripts/residual_history.py": "4f190200cd9928df34fba2ef75ee6bbdc8348db74c0a91b1b3d19600e16bcc06",
+  "scripts/build_tables.py": "24f05e71e03547c0e3036dc485cab7dd6b6acfbcc605f4fce9527da1fe4238ca",
+  "scripts/pull_data.py": "f85de7250402ebfe3bfff85aba9fdcaa871c0cf368655426efcb94b870d9bf35",
+  "scripts/explore.py": "d4cd4b075fb3f916beb65b8c45f76506ae49d8f07a1bcbf4b17b998753d560fe",
+  "scripts/pair.py": "53c09a0557f03e197b7c8cc35503a44b707924e96324ed5ee8ba951c26c11b99",
+  "tests/test_paper.py": "b7070e4a730c2f423de544fa4da3b4ea4a9fa0cd307e4be3e88eea3d969003f8",
+  "uv.lock": "897021471384763d8fb5fd79051bd105f44b9d4943fd706417c37368e7a58098",
+  "results/paper_model.pkl": "1992fcf74c9195a2e590cd653b823d6331e6cab24ca249524f9e3b5a3d88f2de"
+ }
+}

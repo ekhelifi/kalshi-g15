@@ -2,9 +2,17 @@
 
 Every 15 minutes, Kalshi lets people bet on whether gold will finish higher or lower than it started. This project tests whether a simple strategy can make money on that market after costs, using about 9,200 past windows from July 31 to December 18, 2026.
 
-**Answer so far: no reliable edge.** Our best rule made +2.46¢ per contract on the data used to design it, then lost 0.77¢ on new data. We are not trading real money with it.
+**Answer so far: no proven edge, and one candidate being tested live.** Our first rule made +2.46¢ per contract on the data used to design it, then lost 0.77¢ on new data. We are not trading real money.
 
-*Last updated December 20, 2026.*
+## Conclusion
+
+Kalshi's 15-minute gold market is priced well. Rules, neural networks, silver, the euro, the dollar, bonds and five years of gold history all ended up close to Kalshi's own price. Any edge was about the size of the trading costs.
+
+The one idea that survived is a **residual model**: start from Kalshi's price and move it about halfway towards our five-year gold model. From September 1 to November 20 it made **+2.74¢ per gold contract (±3.61) over 559 trades**, with a profit in every month, and +1.80¢ (±3.05) on silver. It still failed our pass rule, because the margin of error is larger than the profit. We have also tried dozens of ideas on these months, so luck is a real possibility.
+
+So we **froze it and are paper trading it only on windows that open from December 21, 6pm ET** ([paper.py](scripts/paper.py), decision rule below). The frozen version makes about 33 gold trades a week, so it needs around 30 weeks to show whether the edge is real. November 22 to December 18 stays closed.
+
+*Last updated December 21, 2026.*
 
 ## How the market works
 
@@ -47,6 +55,11 @@ None made money on gold, so none moved on to the final test.
 | Does a better volatility estimate help? | No. It helped silver but not gold | [improve_rule.py](scripts/improve_rule.py) |
 | Does selling early cut losses? | It made results steadier but cost profit on gold | [improve_rule.py](scripts/improve_rule.py) |
 | Can we learn where Kalshi's price is wrong? | Not reliably: gold +1.32¢ (±3.09), silver +0.54¢ (±2.46) | [correct_price.py](scripts/correct_price.py) |
+| Do the euro, dollar or Treasury bonds move before gold? | No. They move in the same minute | [drivers.py](scripts/drivers.py) |
+| Does training on five years of gold prices help? | It predicts as well as Kalshi's price, but not better: gold +0.26¢ (±1.49), silver +0.97¢ (±1.18) | [train_history.py](scripts/train_history.py) |
+| Can that model call gold up or down at the start? | Not well enough. Right 50.7% of the time on Kalshi's results (±1.2) | [direction_check.py](scripts/direction_check.py) |
+| Can a small correction to Kalshi's price pay, if we only trade big gaps? | Too few trades to tell: 18 on gold, 15 on silver | [residual_model.py](scripts/residual_model.py) |
+| Does that correction work better with the five-year model? | Promising, not proven: gold +2.74¢ (±3.61), silver +1.80¢ (±3.05) | [residual_history.py](scripts/residual_history.py) |
 
 The common thread: any edge we found is about the same size as the cost of trading.
 
@@ -64,9 +77,8 @@ The common thread: any edge we found is about the same size as the cost of tradi
 
 ## What's next
 
-1. Write a short research note on the method and what failed.
+1. **Paper trading** (running): `uv run python scripts/paper.py update` scores every gold window since the freeze. No orders are sent. On the first 1,000 trades: trade small if the 95% interval is above zero, keep paper trading if only the average is, otherwise stop. Stop early if the whole interval is below zero on the first 500. The frozen model and its fingerprints are in [results/](results/paper_freeze.json).
 2. Test posting our own price instead of paying the asking price, which could cut costs.
-3. Log signals on live data without placing orders, to collect new evidence.
 
 The final test opens only for an idea that first passes on the data already used.
 
@@ -83,6 +95,7 @@ The final test opens only for an idea that first passes on the data already used
 | [docs/data-sources.md](docs/data-sources.md) | Other data that could help |
 | [docs/step0-findings.md](docs/step0-findings.md) | How Kalshi's API behaves, checked in November |
 | [results/](results) | Fingerprints of the frozen files, and the November results |
+| [scripts/paper.py](scripts/paper.py) | The paper-trading logger for the frozen model |
 | [scripts/backtest.py](scripts/backtest.py) | The backtester, with its tests in [tests/](tests/test_backtest.py) |
 | [data-recorder-build-spec.md](data-recorder-build-spec.md) | Design for a live data recorder. Not built yet, so `src/recorder` is empty |
 
@@ -110,6 +123,15 @@ uv run python scripts/explore.py            # charts: data/reports/patterns.html
 uv run python scripts/pull_trade_sample.py  # trades for the last-five-minutes test
 uv run python scripts/last_five_minutes.py
 
+# Five years of gold, plus the euro, dollar and bonds (about 40 minutes)
+uv run python scripts/pull_history.py drivers gold
+uv run python scripts/drivers.py
+uv run python scripts/train_history.py table
+uv run python scripts/train_history.py
+uv run python scripts/direction_check.py
+uv run python scripts/residual_model.py
+uv run python scripts/residual_history.py
+
 # 4. Backtest on September and October, then run the tests
 uv run python scripts/backtest.py train
 uv run python -m pytest
@@ -119,8 +141,8 @@ uv run python -m pytest
 
 ## Data
 
-Contract prices come from Kalshi's public API, and gold and silver prices from Dukascopy. Our gold prices agree with Kalshi's result in about 98% of windows.
+Contract prices come from Kalshi's public API, and gold, silver, euro, dollar and bond prices from Dukascopy. Our gold prices agree with Kalshi's result in about 98% of windows.
 
-The data is not in this repo: our reading of Kalshi's terms is that it can be stored for your own trading but not shared. Their website terms also ask for written consent before training machine-learning models on their data. `correct_price.py` does this, and we have not asked for consent yet.
+The data is not in this repo: our reading of Kalshi's terms is that it can be stored for your own trading but not shared. Their website terms also ask for written consent before training machine-learning models on their data. `correct_price.py`, `residual_model.py` and `residual_history.py` do this, and we have not asked for consent yet.
 
 *This is a learning project, not financial advice.*
