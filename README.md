@@ -78,8 +78,7 @@ The common thread: any edge we found is about the same size as the cost of tradi
 ## What's next
 
 1. **Paper trading** (running): `uv run python scripts/paper.py update` scores every gold window since the freeze. No orders are sent. On the first 1,000 trades: trade small if the 95% interval is above zero, keep paper trading if only the average is, otherwise stop. Stop early if the whole interval is below zero on the first 500. The frozen model and its fingerprints are in [results/](results/paper_freeze.json).
-2. Write a short research note on the method and what failed.
-3. Test posting our own price instead of paying the asking price, which could cut costs.
+2. Test posting our own price instead of paying the asking price, which could cut costs.
 
 The final test opens only for an idea that first passes on the data already used.
 
