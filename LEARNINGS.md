@@ -198,16 +198,6 @@ The recorder spec is good but takes weeks. Free candles can answer "is there an 
 | Dukascopy gold tracks the settlement index closely **(to prove)** | Both follow the same metal | Yes. Agrees with 97.8% of results, typical error 0.37 basis points |
 | An edge found in August to October survives into December **(to prove)** | Volume appears to have grown, which usually shrinks edges | Not tested yet. Volume did grow: weekly median from 29K to 457K contracts per window |
 
-## 7. My own notes
+## 7. Aditionnal Notes
 
-Emir: what surprised you, what you would do differently, and what you can now explain without looking it up.
-
--
-
----
-
-**Entry template**
-
-> **N.N The idea in one sentence.**
-> What it means in plain words, and why it matters for this project.
-> *Evidence: where we saw it, with the date.*
+Highly liquid markets on Kalshi therefore tend to be closer and closer to the true value of the market, making finding a real usable edge extremely complicated. Paths to explore could be less liquid markets, where the edge from analyzing data and trading at a higher frequency using the Kalshi API would potentially create real edge and make actual profit. Prediction markets are still relatively new, making finding edges in them a very interesting but also complicated task. 
